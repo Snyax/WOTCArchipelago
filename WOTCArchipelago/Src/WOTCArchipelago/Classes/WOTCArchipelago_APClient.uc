@@ -11,6 +11,7 @@ var private WOTCArchipelago_TcpLink DeathTickLink;
 
 var private int NumStrategyObjectives;
 
+var private array<name>	ChecksDone;
 var private array<name> CheckBuffer;
 
 var private string TechCompletedType;
@@ -88,7 +89,8 @@ private function Initialize()
 
 	NumStrategyObjectives = 0;
 
-	CheckBuffer = class'XComGameState_APStore'.static.ReadCheckBuffer();
+	ChecksDone = class'XComGameState_APStore'.static.ReadArray(eAPStoreArray_ChecksDone);
+	CheckBuffer = class'XComGameState_APStore'.static.ReadArray(eAPStoreArray_CheckBuffer);
 
 	TechCompletedType = "[TechCompleted]";
 	PromotionType = "[Promotion]";
@@ -118,6 +120,12 @@ function OnCheckReached(name CheckName)
 {
 	local WOTCArchipelago_TcpLink Link;
 	
+	if (ChecksDone.Find(CheckName) != INDEX_NONE || CheckBuffer.Find(CheckName) != INDEX_NONE)
+	{
+		`AMLOG("Check already done or buffered: " $ CheckName);
+		return;
+	}
+
 	`AMLOG("Check reached: " $ CheckName);
 	
 	Link = `XCOMGAME.Spawn(class'WOTCArchipelago_TcpLink');
@@ -138,6 +146,7 @@ private function CheckResponseHandler(WOTCArchipelago_TcpLink Link, HttpResponse
 		HandleMessage(Message);
 	}
 	
+	AppendChecksDone(Link.GetCheckName());
 	Link.Destroy();
 	ClearCheckBuffer();
 }
@@ -164,6 +173,21 @@ private function CheckErrorHandler(WOTCArchipelago_TcpLink Link, HttpResponse Re
 	Link.Destroy();
 }
 
+private function AppendChecksDone(name CheckName)
+{
+	local XComGameState NewGameState;
+
+	if (ChecksDone.Find(CheckName) == INDEX_NONE)
+	{
+		ChecksDone.AddItem(CheckName);
+
+		// Update APStore ChecksDone
+		NewGameState = class'XComGameStateContext_ChangeContainer'.static.CreateChangeState("Update APStore ChecksDone");
+		class'XComGameState_APStore'.static.WriteArray(eAPStoreArray_ChecksDone, ChecksDone, NewGameState);
+		`GAMERULES.SubmitGameState(NewGameState);
+	}
+}
+
 private function AppendCheckBuffer(name CheckName)
 {
 	local XComGameState NewGameState;
@@ -174,7 +198,7 @@ private function AppendCheckBuffer(name CheckName)
 
 		// Update APStore CheckBuffer
 		NewGameState = class'XComGameStateContext_ChangeContainer'.static.CreateChangeState("Update APStore CheckBuffer");
-		class'XComGameState_APStore'.static.WriteCheckBuffer(NewGameState, CheckBuffer);
+		class'XComGameState_APStore'.static.WriteArray(eAPStoreArray_CheckBuffer, CheckBuffer, NewGameState);
 		`GAMERULES.SubmitGameState(NewGameState);
 	}
 }
@@ -197,7 +221,7 @@ private function ClearCheckBuffer()
 	{
 		// Update APStore CheckBuffer
 		NewGameState = class'XComGameStateContext_ChangeContainer'.static.CreateChangeState("Update APStore CheckBuffer");
-		class'XComGameState_APStore'.static.WriteCheckBuffer(NewGameState, CheckBuffer);
+		class'XComGameState_APStore'.static.WriteArray(eAPStoreArray_CheckBuffer, CheckBuffer, NewGameState);
 		`GAMERULES.SubmitGameState(NewGameState);
 	}
 }

@@ -1,33 +1,52 @@
 class XComGameState_APStore extends XComGameState_BaseObject;
 
+enum EAPStoreArray
+{
+	eAPStoreArray_ChecksDone,
+	eAPStoreArray_CheckBuffer,
+};
+
+var private array<name> ChecksDone;
 var private array<name> CheckBuffer;
 
-static function array<name> ReadCheckBuffer(optional XComGameState NewGameState)
+static function array<name> ReadArray(EAPStoreArray APStoreArray, optional XComGameState NewGameState)
 {
 	local XComGameState_APStore		APStore;
-	local array<name>				EmptyBuffer;
+	local array<name>				EmptyArray;
 
-	`AMLOG("Reading CheckBuffer");
+	`AMLOG("Reading " $ GetEnum(Enum'EAPStoreArray', APStoreArray));
 
 	if (NewGameState != none)
 	{
 		foreach NewGameState.IterateByClassType(class'XComGameState_APStore', APStore) break;
-		if (APStore != none) return APStore.CheckBuffer;
 	}
 
-	APStore = XComGameState_APStore(`XCOMHISTORY.GetSingleGameStateObjectForClass(class'XComGameState_APStore', true));
-	if (APStore != none) return APStore.CheckBuffer;
+	if (APStore == none)
+	{
+		APStore = XComGameState_APStore(`XCOMHISTORY.GetSingleGameStateObjectForClass(class'XComGameState_APStore', true));
+	}
 
-	`AMLOG("No APStore found");
-	EmptyBuffer.Length = 0;
-	return EmptyBuffer;
+	if (APStore == none)
+	{
+		`AMLOG("No APStore found");
+		EmptyArray.Length = 0;
+		return EmptyArray;
+	}
+
+	switch (APStoreArray)
+	{
+		case eAPStoreArray_ChecksDone:
+			return APStore.ChecksDone;
+		case eAPStoreArray_CheckBuffer:
+			return APStore.CheckBuffer;
+	}
 }
 
-static function WriteCheckBuffer(XComGameState NewGameState, array<name> NewBuffer)
+static function WriteArray(EAPStoreArray APStoreArray, array<name> NewArray, XComGameState NewGameState)
 {
 	local XComGameState_APStore APStore;
 
-	`AMLOG("Writing CheckBuffer of length " $ NewBuffer.Length);
+	`AMLOG("Writing " $ GetEnum(Enum'EAPStoreArray', APStoreArray) $ " of length " $ NewArray.Length);
 
 	foreach NewGameState.IterateByClassType(class'XComGameState_APStore', APStore) break;
 	if (APStore == none)
@@ -43,5 +62,13 @@ static function WriteCheckBuffer(XComGameState NewGameState, array<name> NewBuff
 		}
 	}
 
-	APStore.CheckBuffer = NewBuffer;
+	switch (APStoreArray)
+	{
+		case eAPStoreArray_ChecksDone:
+			APStore.ChecksDone = NewArray;
+			break;
+		case eAPStoreArray_CheckBuffer:
+			APStore.CheckBuffer = NewArray;
+			break;
+	}
 }
