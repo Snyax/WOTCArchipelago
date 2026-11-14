@@ -31,6 +31,7 @@ var config int DEF_EXTRA_CORPSES;
 // DeathLink
 var config bool DEF_DEATHLINK;
 var config float DEF_DEATHLINK_CHANCE;
+var config bool DEF_DEATHLINK_CAUSES;
 
 // Improve access to soldiers
 var config bool DEF_INSTANT_ROOKIE_TRAINING;

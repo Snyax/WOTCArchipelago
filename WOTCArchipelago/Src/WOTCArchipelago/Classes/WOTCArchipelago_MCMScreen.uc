@@ -49,6 +49,7 @@ var config string CFG_AP_GEN_ID;
 // DeathLink
 `MCM_API_CheckboxVars(DEATHLINK);
 `MCM_API_SliderVars(DEATHLINK_CHANCE, float);
+`MCM_API_CheckboxVars(DEATHLINK_CAUSES);
 
 // Improve access to soldiers
 `MCM_API_CheckboxVars(INSTANT_ROOKIE_TRAINING);
@@ -85,6 +86,7 @@ var config int CFG_VERSION;
 
 `MCM_API_CheckboxFns(DEATHLINK);
 `MCM_API_SliderFns(DEATHLINK_CHANCE, float);
+`MCM_API_CheckboxFns(DEATHLINK_CAUSES);
 
 `MCM_API_CheckboxFns(INSTANT_ROOKIE_TRAINING);
 `MCM_API_CheckboxFns(INSTANT_SPARK_BUILDING);
@@ -140,6 +142,7 @@ simulated function ClientModCallback(MCM_API_Instance ConfigAPI, int GameMode)
 	GroupDeathLink = Page.AddGroup('DeathLink', default.strGroupDeathLink);
 	`MCM_API_AddCheckbox(GroupDeathLink, DEATHLINK);
 	`MCM_API_AddSlider(GroupDeathLink, DEATHLINK_CHANCE, 0.0f, 1.0f, 0.01f);
+	`MCM_API_AddCheckbox(GroupDeathLink, DEATHLINK_CAUSES);
 	`MCM_API_AddCheckbox(GroupDeathLink, INSTANT_ROOKIE_TRAINING);
 	`MCM_API_AddCheckbox(GroupDeathLink, INSTANT_SPARK_BUILDING);
 	`MCM_API_AddCheckbox(GroupDeathLink, REFUND_SPARK_COST);
@@ -175,6 +178,7 @@ simulated function LoadSavedSettings()
 
 	`MCM_API_LoadSetting(DEATHLINK);
 	`MCM_API_LoadSetting(DEATHLINK_CHANCE);
+	`MCM_API_LoadSetting(DEATHLINK_CAUSES);
 
 	`MCM_API_LoadSetting(INSTANT_ROOKIE_TRAINING);
 	`MCM_API_LoadSetting(INSTANT_SPARK_BUILDING);
@@ -208,6 +212,7 @@ simulated function ResetButtonClicked(MCM_API_SettingsPage Page)
 
 	`MCM_API_RestoreDefault(DEATHLINK);
 	`MCM_API_RestoreDefault(DEATHLINK_CHANCE);
+	`MCM_API_RestoreDefault(DEATHLINK_CAUSES);
 
 	`MCM_API_RestoreDefault(INSTANT_ROOKIE_TRAINING);
 	`MCM_API_RestoreDefault(INSTANT_SPARK_BUILDING);
@@ -264,6 +269,7 @@ static function LoadAndSaveAPDefaults()
 
 		`MCM_API_LoadAPDefault(DEATHLINK);
 		`MCM_API_LoadAPDefault(DEATHLINK_CHANCE);
+		`MCM_API_LoadAPDefault(DEATHLINK_CAUSES);
 
 		`MCM_API_LoadAPDefault(INSTANT_ROOKIE_TRAINING);
 		`MCM_API_LoadAPDefault(INSTANT_SPARK_BUILDING);

@@ -212,6 +212,13 @@ private static function SendDeath(XComGameState GameState, XComGameState_Unit So
 	local array<StateObjectReference>		FlankingEnemies;
 	local bool								bFlanked;
 
+	// No cause
+	if (!`APCFG(DEATHLINK_CAUSES))
+	{
+		`APCLIENT.SendDeath("");
+		return;
+	}
+
 	Context = GameState.GetContext();
 	TickEffectContext = XComGameStateContext_TickEffect(Context);
 	AbilityContext = XComGameStateContext_Ability(Context);
