@@ -194,6 +194,9 @@ private static function PatchResearchTemplates(X2DataTemplate DataTemplate)
 	if (TechTemplate.DataName == 'BlacksiteData' || TechTemplate.DataName == 'ForgeStasisSuit')
 		TechTemplate.Cost.ArtifactCosts.Length = 0;
 
+	// Never show as priority
+	TechTemplate.IsPriorityFn = class'WOTCArchipelago_Utilities'.static.ReturnFalse;
+
 	`AMLOG("Patched " $ TechTemplate.Name $ " (" $ CompletionItemTemplate.DataName $ ")");
 }
 
@@ -322,7 +325,7 @@ private static function PatchStrategyElementTemplates(X2DataTemplate DataTemplat
 				ObjectiveTemplate.Title = default.strObjectiveOverrideAutopsyACaptainTitle;
 				ObjectiveTemplate.LocLongDescription = default.strObjectiveOverrideDesc;
 				ObjectiveTemplate.SubObjectiveText = "";
-				ObjectiveTemplate.InProgressFn = ReturnTrue;
+				ObjectiveTemplate.InProgressFn = class'WOTCArchipelago_Utilities'.static.ReturnTrue;
 				// Narrative triggers are unchanged for tutorial objectives
 				break;
 			case 'T1_M0_FirstMission':
@@ -338,7 +341,7 @@ private static function PatchStrategyElementTemplates(X2DataTemplate DataTemplat
 				ObjectiveTemplate.Title = default.strObjectiveOverrideAutopsyACaptainTitle;
 				ObjectiveTemplate.LocLongDescription = default.strObjectiveOverrideDesc;
 				ObjectiveTemplate.SubObjectiveText = "";
-				ObjectiveTemplate.InProgressFn = ReturnTrue;
+				ObjectiveTemplate.InProgressFn = class'WOTCArchipelago_Utilities'.static.ReturnTrue;
 				ObjectiveTemplate.NarrativeTriggers.Length = 0;  // Immediate cutscene, jump to labs, irrelevant nag
 				break;
 			case 'T1_M2_S1_BuildProvingGrounds':
@@ -348,33 +351,33 @@ private static function PatchStrategyElementTemplates(X2DataTemplate DataTemplat
 				ObjectiveTemplate.Title = default.strObjectiveOverrideStudyCodexBrainPt1Title;
 				ObjectiveTemplate.LocLongDescription = default.strObjectiveOverrideDesc;
 				ObjectiveTemplate.SubObjectiveText = "";
-				ObjectiveTemplate.InProgressFn = ReturnTrue;
+				ObjectiveTemplate.InProgressFn = class'WOTCArchipelago_Utilities'.static.ReturnTrue;
 				ObjectiveTemplate.NarrativeTriggers.Length = 0;  // Irrelevant nag
 				break;
 			case 'T1_M4_S1_StudyCodexBrainPt2':
 				ObjectiveTemplate.Title = default.strObjectiveOverrideStudyCodexBrainPt2Title;
 				ObjectiveTemplate.LocLongDescription = default.strObjectiveOverrideDesc;
 				ObjectiveTemplate.SubObjectiveText = "";
-				ObjectiveTemplate.InProgressFn = ReturnTrue;
+				ObjectiveTemplate.InProgressFn = class'WOTCArchipelago_Utilities'.static.ReturnTrue;
 				break;
 			case 'T2_M2_StudyBlacksiteData':
 				ObjectiveTemplate.Title = default.strObjectiveOverrideStudyBlacksiteDataTitle;
 				ObjectiveTemplate.LocLongDescription = default.strObjectiveOverrideDesc;
 				ObjectiveTemplate.SubObjectiveText = "";
-				ObjectiveTemplate.InProgressFn = ReturnTrue;
+				ObjectiveTemplate.InProgressFn = class'WOTCArchipelago_Utilities'.static.ReturnTrue;
 				ObjectiveTemplate.NarrativeTriggers.Length = 0;  // Irrelevant nag
 				break;
 			case 'T2_M4_BuildStasisSuit':
 				ObjectiveTemplate.Title = default.strObjectiveOverrideBuildStasisSuitTitle;
 				ObjectiveTemplate.LocLongDescription = default.strObjectiveOverrideDesc;
 				ObjectiveTemplate.SubObjectiveText = "";
-				ObjectiveTemplate.InProgressFn = ReturnTrue;
+				ObjectiveTemplate.InProgressFn = class'WOTCArchipelago_Utilities'.static.ReturnTrue;
 				break;
 			case 'T3_M1_ResearchAlienEncryption':
 				ObjectiveTemplate.Title = default.strObjectiveOverrideResearchAlienEncryptionTitle;
 				ObjectiveTemplate.LocLongDescription = default.strObjectiveOverrideDesc;
 				ObjectiveTemplate.SubObjectiveText = "";
-				ObjectiveTemplate.InProgressFn = ReturnTrue;
+				ObjectiveTemplate.InProgressFn = class'WOTCArchipelago_Utilities'.static.ReturnTrue;
 				ObjectiveTemplate.RevealEvent = '';  // Originally 'PostMissionDone'
 				ObjectiveTemplate.NarrativeTriggers.Length = 0;  // Immediate pop-up
 				break;
@@ -385,14 +388,14 @@ private static function PatchStrategyElementTemplates(X2DataTemplate DataTemplat
 				ObjectiveTemplate.Title = default.strObjectiveOverrideResearchPsiGateTitle;
 				ObjectiveTemplate.LocLongDescription = default.strObjectiveOverrideDesc;
 				ObjectiveTemplate.SubObjectiveText = "";
-				ObjectiveTemplate.InProgressFn = ReturnTrue;
+				ObjectiveTemplate.InProgressFn = class'WOTCArchipelago_Utilities'.static.ReturnTrue;
 				ObjectiveTemplate.NarrativeTriggers.Length = 0;  // Irrelevant nag
 				break;
 			case 'T5_M1_AutopsyTheAvatar':
 				ObjectiveTemplate.Title = default.strObjectiveOverrideAutopsyTheAvatarTitle;
 				ObjectiveTemplate.LocLongDescription = default.strObjectiveOverrideDesc;
 				ObjectiveTemplate.SubObjectiveText = "";
-				ObjectiveTemplate.InProgressFn = ReturnTrue;
+				ObjectiveTemplate.InProgressFn = class'WOTCArchipelago_Utilities'.static.ReturnTrue;
 				ObjectiveTemplate.AssignmentRequirements.RequiredObjectives.RemoveItem('T1_M6_S0_RecoverAvatarCorpse');
 				if (default.bRequirePsiGate) ObjectiveTemplate.AssignmentRequirements.RequiredObjectives.AddItem('T4_M2_ConstructPsiGate');
 				if (default.bRequireStasisSuit) ObjectiveTemplate.AssignmentRequirements.RequiredObjectives.AddItem('T2_M4_BuildStasisSuit');
@@ -436,11 +439,6 @@ private static function PatchStrategyElementTemplates(X2DataTemplate DataTemplat
 	}
 
 	if (bPatched) `AMLOG("Patched " $ DataTemplate.Name);
-}
-
-private static function bool ReturnTrue()
-{
-	return true;
 }
 
 // Patch proving ground projects to alter unlock requirements
