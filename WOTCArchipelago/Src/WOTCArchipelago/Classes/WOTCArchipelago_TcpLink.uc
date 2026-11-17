@@ -19,7 +19,6 @@ var private string Host;
 var private string Path;
 
 var private bool bIsTickRequest;
-var private float TimeOutDelay;
 
 // State tracking for reading the response data in chunks
 var private bool bIsChunkTransferEncoding;
@@ -33,6 +32,7 @@ var private delegate<ResponseHandler> OnRequestComplete;
 var private delegate<ResponseHandler> OnRequestError;
 
 var config int ProxyPort;
+var config float TimeOutDelay;
 
 delegate ResponseHandler(WOTCArchipelago_TcpLink Link, HttpResponse Resp);
 
@@ -56,7 +56,6 @@ function Call(coerce string RequestPath,
 	OnRequestError = ErrorHandler;
 
 	bIsTickRequest = ((Left(Path, 5) == "/Tick") || (Left(Path, 10) == "/DeathTick"));
-	TimeOutDelay = 3.0;
 
 	// Reset per-request state
     bIsChunkTransferEncoding = false;
@@ -70,7 +69,7 @@ function Call(coerce string RequestPath,
     if (!bIsTickRequest) `AMLOG("Resolving host: " $ Host);
     Resolve(Host);
 
-	SetTimer(TimeOutDelay, false, 'TimeOut');
+	SetTimer(default.TimeOutDelay, false, 'TimeOut');
 }
 
 function TimeOut()

@@ -2,8 +2,9 @@ class WOTCArchipelago_APClient extends Actor
 		config(WOTCArchipelago)
 		dependson(WOTCArchipelago_TcpLink);
 
-var private int SinceLastTick;
 var private WOTCArchipelago_TcpLink TickLink;
+var private bool bBlockChores;
+var private bool bBlockTick;
 
 var private bool bBlockDeathLink;
 var private bool bDeathTickLoop;
@@ -24,6 +25,9 @@ var private string TrapType;
 var private bool bShowCustomPopup;
 var private string CustomPopupTitle;
 var private string CustomPopupText;
+
+var config float ChoresDelay;
+var config float TickDelay;
 
 var config array<name> AdventReinforcementEncounters;
 var config array<name> AlienReinforcementEncounters;
@@ -80,8 +84,9 @@ private function Initialize()
 {
 	`AMLOG("Initializing APClient");
 
-	SinceLastTick = 0;
 	TickLink = `XCOMGAME.Spawn(class'WOTCArchipelago_TcpLink');
+	bBlockChores = false;
+	bBlockTick = false;
 
 	bBlockDeathLink = false;
 	bDeathTickLoop = false;
@@ -384,12 +389,29 @@ function CancelDeathTickLoop()
 
 function Update()
 {
-	if (SinceLastTick % 4 == 0) DoChores();
+	if (!bBlockChores)
+	{
+		bBlockChores = true;
+		DoChores();
+		SetTimer(default.ChoresDelay, false, 'UnblockChores');
+	}
 
-	// Periodically send ticks
-	if (SinceLastTick++ < 25) return;
-	SinceLastTick = 0;
-	SendTick();
+	if (!bBlockTick)
+	{
+		bBlockTick = true;
+		SendTick();
+		SetTimer(default.TickDelay, false, 'UnblockTick');
+	}
+}
+
+function UnblockChores()
+{
+	bBlockChores = false;
+}
+
+function UnblockTick()
+{
+	bBlockTick = false;
 }
 
 function DoChores()
