@@ -8,7 +8,6 @@ var config int SupplyRaidSkipMaxCores;
 
 var localized string strSkippedSupplyRaid;
 var localized string strSkippedCouncilMission;
-var localized string strSkippedResistanceOp;
 var localized string strSkippedRewardCollection;
 
 
@@ -176,14 +175,14 @@ static function SpawnResOpMission_Override(XComGameState NewGameState, int Missi
 	// Set mission source flag in the calendar - do this after creating the mission so rewards are generated properly
 	CalendarState.CreatedMissionSources.AddItem('MissionSource_ResistanceOp');
 
-	if (`APCFG(SKIP_FACTION_MISSIONS))
+	if (`APCFG(SKIP_COUNCIL_MISSIONS))
 	{
 		// Skip mission
 		SkipMission(NewGameState, MissionState);
-		`AMLOG("Skipped Resistance Op Mission");
+		`AMLOG("Skipped ResOp Mission");
 
 		// Show custom skip mission popup
-		`APCLIENT.RegisterCustomPopup(default.strSkippedResistanceOp, default.strSkippedRewardCollection);
+		`APCLIENT.RegisterCustomPopup(default.strSkippedCouncilMission, default.strSkippedRewardCollection);
 	}
 	else
 	{
@@ -217,7 +216,7 @@ static function ResOpOnSuccess_Override(XComGameState NewGameState, XComGameStat
 	local array<int> ExcludeIndices;
 
 	// Don't exclude any optional rewards
-	if (!`APCFG(SKIP_FACTION_MISSIONS))
+	if (!`APCFG(SKIP_COUNCIL_MISSIONS))
 	{
 		ExcludeIndices = GetResOpExcludeRewards(MissionState);
 	}

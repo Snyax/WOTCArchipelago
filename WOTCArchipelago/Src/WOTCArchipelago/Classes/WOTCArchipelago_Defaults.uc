@@ -14,7 +14,6 @@ var config bool DEF_HINT_TECH_LOC_FULL;
 // Skip certain time-consuming missions
 var config bool DEF_SKIP_SUPPLY_RAIDS;
 var config bool DEF_SKIP_COUNCIL_MISSIONS;
-var config bool DEF_SKIP_FACTION_MISSIONS;
 
 // Disable certain time-consuming covert op risks
 var config bool DEF_DISABLE_AMBUSH_RISK;

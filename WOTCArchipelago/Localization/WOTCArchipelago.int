@@ -53,8 +53,6 @@ SKIP_SUPPLY_RAIDS_LABEL="Skip Supply Raids"
 SKIP_SUPPLY_RAIDS_DESC="Automatically skip supply raids."
 SKIP_COUNCIL_MISSIONS_LABEL="Skip Council Missions"
 SKIP_COUNCIL_MISSIONS_DESC="Automatically skip council missions."
-SKIP_FACTION_MISSIONS_LABEL="Skip Resistance Ops"
-SKIP_FACTION_MISSIONS_DESC="Automatically skip resistance ops."
 DISABLE_AMBUSH_RISK_LABEL="Disable Ambush Risk"
 DISABLE_AMBUSH_RISK_DESC="Disable covert action ambush risk."
 DISABLE_CAPTURE_RISK_LABEL="Disable Capture Risk"
@@ -130,7 +128,6 @@ strDLCauseAlienName="{FullName} was killed by a(n) "
 [X2StrategyElement_OverrideMissionSources]
 strSkippedSupplyRaid="Skipped Supply Raid"
 strSkippedCouncilMission="Skipped Council Mission"
-strSkippedResistanceOp="Skipped Resistance Op"
 strSkippedRewardCollection="Rewards were collected automatically."
 
 [X2StrategyElement_APRewards]

@@ -32,7 +32,6 @@ var config string CFG_AP_GEN_ID;
 // Skip certain time-consuming missions
 `MCM_API_CheckboxVars(SKIP_SUPPLY_RAIDS);
 `MCM_API_CheckboxVars(SKIP_COUNCIL_MISSIONS);
-`MCM_API_CheckboxVars(SKIP_FACTION_MISSIONS);
 
 // Disable certain time-consuming covert op risks
 `MCM_API_CheckboxVars(DISABLE_AMBUSH_RISK);
@@ -73,7 +72,6 @@ var config int CFG_VERSION;
 
 `MCM_API_CheckboxFns(SKIP_SUPPLY_RAIDS);
 `MCM_API_CheckboxFns(SKIP_COUNCIL_MISSIONS);
-`MCM_API_CheckboxFns(SKIP_FACTION_MISSIONS);
 
 `MCM_API_CheckboxFns(DISABLE_AMBUSH_RISK);
 `MCM_API_CheckboxFns(DISABLE_CAPTURE_RISK);
@@ -131,7 +129,6 @@ simulated function ClientModCallback(MCM_API_Instance ConfigAPI, int GameMode)
 	GroupDuration = Page.AddGroup('Duration', default.strGroupReducedCampaignDuration);
     `MCM_API_AddCheckbox(GroupDuration, SKIP_SUPPLY_RAIDS);
 	`MCM_API_AddCheckbox(GroupDuration, SKIP_COUNCIL_MISSIONS);
-	`MCM_API_AddCheckbox(GroupDuration, SKIP_FACTION_MISSIONS);
 	`MCM_API_AddCheckbox(GroupDuration, DISABLE_AMBUSH_RISK);
 	`MCM_API_AddCheckbox(GroupDuration, DISABLE_CAPTURE_RISK);
 	`MCM_API_AddSlider(GroupDuration, SKIP_RAID_REWARD_MULT_BASE, 0.0f, 1.0f, 0.01f);
@@ -165,7 +162,6 @@ simulated function LoadSavedSettings()
 
 	`MCM_API_LoadSetting(SKIP_SUPPLY_RAIDS);
 	`MCM_API_LoadSetting(SKIP_COUNCIL_MISSIONS);
-	`MCM_API_LoadSetting(SKIP_FACTION_MISSIONS);
 
 	`MCM_API_LoadSetting(DISABLE_AMBUSH_RISK);
 	`MCM_API_LoadSetting(DISABLE_CAPTURE_RISK);
@@ -199,7 +195,6 @@ simulated function ResetButtonClicked(MCM_API_SettingsPage Page)
 
 	`MCM_API_RestoreDefault(SKIP_SUPPLY_RAIDS);
 	`MCM_API_RestoreDefault(SKIP_COUNCIL_MISSIONS);
-	`MCM_API_RestoreDefault(SKIP_FACTION_MISSIONS);
 
 	`MCM_API_RestoreDefault(DISABLE_AMBUSH_RISK);
 	`MCM_API_RestoreDefault(DISABLE_CAPTURE_RISK);
@@ -256,7 +251,6 @@ static function LoadAndSaveAPDefaults()
 
 		`MCM_API_LoadAPDefault(SKIP_SUPPLY_RAIDS);
 		`MCM_API_LoadAPDefault(SKIP_COUNCIL_MISSIONS);
-		`MCM_API_LoadAPDefault(SKIP_FACTION_MISSIONS);
 
 		`MCM_API_LoadAPDefault(DISABLE_AMBUSH_RISK);
 		`MCM_API_LoadAPDefault(DISABLE_CAPTURE_RISK);
