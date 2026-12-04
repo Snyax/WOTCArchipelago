@@ -112,9 +112,7 @@ static function int GetReceivedRank(name SoldierClass, optional XComGameState Ne
 	// Determine received rank from promotion items
 	RankReceivedCounterName = class'X2Item_APCounterResources'.static.GetRankReceivedCounterName(SoldierClass);
 	RankReceivedCounter = `APCTRREAD(RankReceivedCounterName, NewGameState);
-	if (RankReceivedCounter == 0) return 0;
-
-	return Ranks[Min(RankReceivedCounter, Ranks.Length) - 1];
+	return Ranks[Min(RankReceivedCounter, Ranks.Length - 1)];
 }
 
 static function GrantMissingPromotions(XComGameState NewGameState, StateObjectReference SoldierRef)
