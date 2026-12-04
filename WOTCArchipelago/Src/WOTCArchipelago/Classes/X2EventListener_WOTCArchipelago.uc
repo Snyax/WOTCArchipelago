@@ -35,7 +35,7 @@ var localized string strDLCauseLost;
 var localized string strDLCauseNatOne;
 var localized string strDLCauseLuckyStreak;
 var localized string strDLCauseDeathExplosion;
-var localized string strDLCauseCritWithCover;
+var localized string strDLCauseCritWithFullCover;
 var localized string strDLCauseRookie;
 var localized string strDLCauseAdvent;
 var localized string strDLCauseChosenAssassin;
@@ -209,8 +209,7 @@ private static function SendDeath(XComGameState GameState, XComGameState_Unit So
 	local int								HitChance;
 	local int								LuckyStreak;
 	local int								Idx;
-	local array<StateObjectReference>		FlankingEnemies;
-	local bool								bFlanked;
+	local GameRulesCache_VisibilityInfo		VisibilityInfo;
 
 	// No cause
 	if (!`APCFG(DEATHLINK_CAUSES))
@@ -306,8 +305,7 @@ private static function SendDeath(XComGameState GameState, XComGameState_Unit So
 					LuckyStreak++;
 				}
 
-				class'X2TacticalVisibilityHelpers'.static.GetFlankingEnemiesOfTarget(Soldier.ObjectID, FlankingEnemies);
-				bFlanked = FlankingEnemies.Find('ObjectID', Soldier.ObjectID) != INDEX_NONE;
+				`TACTICALRULES.VisibilityMgr.GetVisibilityInfo(Killer.ObjectID, Soldier.ObjectID, VisibilityInfo);
 
 				// Nat 1
 				if (HitChance > 0 && HitChance <= 5)
@@ -318,9 +316,9 @@ private static function SendDeath(XComGameState GameState, XComGameState_Unit So
 				// Death Explosion
 				else if (AbilityContext.InputContext.AbilityTemplateName == 'DeathExplosion')
 					Cause = default.strDLCauseDeathExplosion;
-				// Crit + Cover
-				else if (AbilityContext.ResultContext.HitResult == eHit_Crit && !bFlanked)
-					Cause = default.strDLCauseCritWithCover;
+				// Crit + Full Cover
+				else if (AbilityContext.ResultContext.HitResult == eHit_Crit && VisibilityInfo.TargetCover == CT_Standing)
+					Cause = default.strDLCauseCritWithFullCover;
 				// Rookie
 				else if (Soldier.GetRank() == 0)
 					Cause = default.strDLCauseRookie;
